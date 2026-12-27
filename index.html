@@ -260,7 +260,7 @@
     /* Features */
     .features-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
       gap: 20px;
     }
 
@@ -305,7 +305,7 @@
     /* How it works */
     .steps {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
       gap: 20px;
       counter-reset: step;
     }
@@ -349,7 +349,7 @@
     /* Pricing */
     .pricing-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
       gap: 20px;
       max-width: 1000px;
       margin: 0 auto;
@@ -490,6 +490,11 @@
       position: relative;
     }
 
+    .contact-form[hidden] { display: none; }
+    .contact-form label { width: 100%; text-align: left; }
+    .contact-card a { color: var(--text); }
+    #contact-status { margin: 12px 0; }
+
     .contact-form input {
       flex: 1;
       min-width: 220px;
@@ -539,11 +544,17 @@
     .footer-links a:hover { color: var(--text); }
 
     @media (max-width: 720px) {
-      .nav-links { display: none; }
+      .nav { height: auto; min-height: 72px; flex-wrap: wrap; gap: 12px; padding-top: 12px; padding-bottom: 12px; }
+      .nav-links { order: 1; width: 100%; gap: 8px 16px; flex-wrap: wrap; }
       .hero { padding: 60px 0 80px; }
       section { padding: 70px 0; }
       .hero-stats { gap: 32px; margin-top: 48px; }
       .contact-card { padding: 48px 24px; }
+    }
+    section[id] { scroll-margin-top: 120px; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: 0.01ms !important; }
     }
   </style>
 </head>
@@ -728,11 +739,14 @@
       <div class="container">
         <div class="contact-card">
           <h2>Готовы запустить своего AI-агента?</h2>
-          <p>Оставьте email — мы свяжемся с вами в течение одного рабочего дня.</p>
-          <form class="contact-form" onsubmit="event.preventDefault(); this.querySelector('button').textContent='Отправлено ✓';">
-            <input type="email" placeholder="you@company.com" required />
-            <button type="submit" class="btn btn-primary">Отправить</button>
+          <p>Откройте почтовое приложение, чтобы отправить нам заявку.</p>
+          <form class="contact-form" id="contact-form" hidden>
+            <label for="contact-email">Ваш email</label>
+            <input id="contact-email" name="email" type="email" placeholder="you@company.com" autocomplete="email" required />
+            <button type="submit" class="btn btn-primary">Подготовить письмо</button>
           </form>
+          <p id="contact-status" role="status"></p>
+          <p>Можно написать напрямую на <a href="mailto:hello@skibo-ai.com">hello@skibo-ai.com</a>.</p>
         </div>
       </div>
     </section>
@@ -748,5 +762,18 @@
       </ul>
     </div>
   </footer>
+  <script>
+    const contactForm = document.getElementById('contact-form');
+    contactForm.addEventListener('submit', function (event) {
+      event.preventDefault();
+      const email = this.elements.email.value.trim();
+      const subject = encodeURIComponent('Заявка на AI-агента');
+      const body = encodeURIComponent('Здравствуйте! Мой email: ' + email);
+      document.getElementById('contact-status').textContent =
+        'Отправьте письмо в почтовом приложении. Если оно не открылось, напишите по адресу ниже.';
+      window.location.href = 'mailto:hello@skibo-ai.com?subject=' + subject + '&body=' + body;
+    });
+    contactForm.hidden = false;
+  </script>
 </body>
 </html>

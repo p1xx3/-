@@ -4,7 +4,6 @@ on:
   push:
     branches:
       - main
-      - claude/ai-capabilities-overview-jYdfj
   workflow_dispatch:
 
 permissions:
